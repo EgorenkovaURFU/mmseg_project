@@ -24,12 +24,12 @@
 - Дисбаланс классов: класс1 занимает ~6.8% от площади фона, класс2 — ~4.7%
 
 **Визуализация распределения классов:**
-![Распределение классов](practicum_work\src\analysis\output.png)
+![Распределение классов](practicum_work/src/analysis/output.png)
 
 **Примеры изображений и масок:**
-![Пример данных](practicum_work\src\analysis\output1.png)
-![Пример данных](practicum_work\src\analysis\output2.png)
-![Пример данных](practicum_work\src\analysis\output3.png)
+![Пример данных](practicum_work/src/analysis/output1.png)
+![Пример данных](practicum_work/src/analysis/output2.png)
+![Пример данных](practicum_work/src/analysis/output3.png)
 
 ## Этап 2. Формирование первичных гипотез
 
@@ -88,11 +88,11 @@
 - **mIoU:** 80.29%
 
 **Примеры корректных предсказаний:**
-![H2 хорошие](analysis_results\hypothesis2_best\best_1_000000176089_3668_jpg.png)
+![H2 хорошие](analysis_results/hypothesis2_best/best_1_000000176089_3668_jpg.png)
 
 **Примеры ошибок:**
 Модель иногда ошибается на границах объектов и при сильных перекрытиях.
-![H2 ошибки](analysis_results\hypothesis2_best\worst_1_000000210012_62_jpg.png)
+![H2 ошибки](analysis_results/hypothesis2_best/worst_1_000000210012_62_jpg.png)
 
 ---
 
@@ -125,10 +125,10 @@
 **Вывод:** DiceLoss без мощной архитектуры не даёт улучшения.
 
 **Примеры корректных предсказаний:**
-![H2 хорошие](analysis_results\hypothesis3\best_1_000000178948_697_jpg.png)
+![H2 хорошие](analysis_results/hypothesis3/best_1_000000178948_697_jpg.png)
 
 **Примеры ошибок:**
-![H2 ошибки](analysis_results\hypothesis3\worst_1_000000269511_2376_jpg.png)
+![H2 ошибки](analysis_results/hypothesis3/worst_1_000000269511_2376_jpg.png)
 
 
 ---
@@ -162,10 +162,10 @@
 **Вывод:** Аугментации без смены архитектуры не дают значимого улучшения.
 
 **Примеры корректных предсказаний:**
-![H2 хорошие](analysis_results\hypothesis4\best_1_000000178948_697_jpg.png)
+![H2 хорошие](analysis_results/hypothesis4/best_1_000000178948_697_jpg.png)
 
 **Примеры ошибок:**
-![H2 ошибки](analysis_results\hypothesis4\worst_1_000000210012_62_jpg.png)
+![H2 ошибки](analysis_results/hypothesis4/worst_1_000000210012_62_jpg.png)
 
 
 ## Этап 3. Эксперименты по улучшению качества
@@ -197,27 +197,6 @@
 | **Class1 Dice** | 40.94% | **85.93%** | 36.31% | 35.90% |
 | **Class2 Dice** | 43.81% | **81.03%** | 44.72% | 43.87% |
 
-### Примеры корректных предсказаний (тестовый датасет)
-
-![Пример 1](practicum_work/supplementary/viz/best_good_1.png)
-*Корректное выделение объектов класса 1 и 2*
-
-![Пример 2](practicum_work/supplementary/viz/best_good_2.png)
-*Точное выделение границ объектов*
-
-![Пример 3](practicum_work/supplementary/viz/best_good_3.png)
-*Уверенное разделение перекрывающихся объектов*
-
-### Примеры ошибок (тестовый датасет)
-
-![Ошибка 1](practicum_work/supplementary/viz/best_error_1.png)
-*Потеря мелких деталей класса 2*
-
-![Ошибка 2](practicum_work/supplementary/viz/best_error_2.png)
-*Нечёткие границы при сильном перекрытии*
-
-![Ошибка 3](practicum_work/supplementary/viz/best_error_3.png)
-*Частичная потеря объекта на фоне*
 
 ### Возможности для улучшения
 
