@@ -39,8 +39,8 @@ logs/
 **/vis_data/
 *.log
 *.log.*
-analysis_results/
-**/analysis_results/
+# analysis_results/
+# **/analysis_results/
 wandb/
 **/wandb/
 clearml.conf
@@ -68,14 +68,7 @@ jupyter_workspace/
 data/
 **/data/
 practicum_work/src/data/
-*.jpg
-*.jpeg
-*.png
-*.bmp
-*.tif
-*.tiff
-*.npy
-*.npz
+
 
 # Временные файлы
 temp/

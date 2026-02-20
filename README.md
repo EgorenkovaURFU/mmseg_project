@@ -8,17 +8,11 @@
 
 ### Анализ качества данных
 
-В ходе первичного анализа данных была обнаружена проблема с разметкой: некоторые маски содержали только один класс (только фон). Такие примеры были удалены из обучающей выборки.
-
-**Пример проблемной разметки (до удаления):**
-- Изображение: `problematic_123.jpg`
-- Маска содержала только класс 0 (фон)
-
-После удаления проблемных сэмплов в датасете осталось 200 изображений для обучения и 120 для валидации.
+В ходе первичного анализа данных было выяснено, что названия масок соответствует имерам фотографий. 
 
 ### EDA
 
-Был проведён исследовательский анализ данных с использованием скрипта `practicum_work/src/data/eda.py`.
+Был проведён исследовательский анализ данных с использованием скрипта `practicum_work/src/analysis/EDA.ipynb`.
 
 **Ключевые статистики:**
 - Размер всех изображений: 256×256 пикселей
@@ -30,10 +24,12 @@
 - Дисбаланс классов: класс1 занимает ~6.8% от площади фона, класс2 — ~4.7%
 
 **Визуализация распределения классов:**
-![Распределение классов](practicum_work/supplementary/viz/class_distribution.png)
+![Распределение классов](practicum_work\src\analysis\output.png)
 
 **Примеры изображений и масок:**
-![Пример данных](practicum_work/supplementary/viz/data_samples.png)
+![Пример данных](practicum_work\src\analysis\output1.png)
+![Пример данных](practicum_work\src\analysis\output2.png)
+![Пример данных](practicum_work\src\analysis\output3.png)
 
 ## Этап 2. Формирование первичных гипотез
 
@@ -48,7 +44,7 @@
 
 **Результаты обучения**
 - Конфиг: [hypothesis1_unet.py](configs/my_project/hypothesis1_unet.py)
-- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/.../experiments/...)
+- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/6458249cc07f4053b10bbc9f0eed178f/experiments/8c917f53cd2e44c69a1ec4dbed2db528/output/execution)
 
 **Анализ качества**
 
@@ -63,13 +59,6 @@
 - **mDice:** 60.29%
 - **mIoU:** 48.77%
 
-**Примеры корректных предсказаний:**
-![H1 хорошие](practicum_work/supplementary/viz/hypothesis1_good.png)
-
-**Примеры ошибок:**
-Модель плохо определяет классы 1 и 2, часто путает их между собой или с фоном.
-![H1 ошибки](practicum_work/supplementary/viz/hypothesis1_bad.png)
-
 ---
 
 ### Стартовая гипотеза 2 (DeepLabV3+ + DiceLoss)
@@ -83,7 +72,7 @@
 
 **Результаты обучения**
 - Конфиг: [hypothesis2_deeplab.py](configs/my_project/hypothesis2_deeplab.py)
-- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/.../experiments/...)
+- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/6458249cc07f4053b10bbc9f0eed178f/experiments/4b6f6bb82f4f44af8dd56d187b9d91bc/output/execution)
 
 **Анализ качества**
 
@@ -99,11 +88,11 @@
 - **mIoU:** 80.29%
 
 **Примеры корректных предсказаний:**
-![H2 хорошие](practicum_work/supplementary/viz/hypothesis2_good.png)
+![H2 хорошие](analysis_results\hypothesis2_best\best_1_000000176089_3668_jpg.png)
 
 **Примеры ошибок:**
 Модель иногда ошибается на границах объектов и при сильных перекрытиях.
-![H2 ошибки](practicum_work/supplementary/viz/hypothesis2_bad.png)
+![H2 ошибки](analysis_results\hypothesis2_best\worst_1_000000210012_62_jpg.png)
 
 ---
 
@@ -118,7 +107,7 @@
 
 **Результаты обучения**
 - Конфиг: [hypothesis3_unet_dice.py](configs/my_project/hypothesis3_unet_dice.py)
-- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/.../experiments/...)
+- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/6458249cc07f4053b10bbc9f0eed178f/experiments/09c11bb644bf44dfbf40fee5dbfa37fb/output/execution)
 
 **Анализ качества**
 
@@ -135,6 +124,13 @@
 
 **Вывод:** DiceLoss без мощной архитектуры не даёт улучшения.
 
+**Примеры корректных предсказаний:**
+![H2 хорошие](analysis_results\hypothesis3\best_1_000000178948_697_jpg.png)
+
+**Примеры ошибок:**
+![H2 ошибки](analysis_results\hypothesis3\worst_1_000000269511_2376_jpg.png)
+
+
 ---
 
 ### Стартовая гипотеза 4 (UNet + сильные аугментации)
@@ -148,7 +144,7 @@
 
 **Результаты обучения**
 - Конфиг: [hypothesis4_unet_strong_aug.py](configs/my_project/hypothesis4_unet_strong_aug.py)
-- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/.../experiments/...)
+- ClearML: [ссылка на эксперимент](https://app.clear.ml/projects/6458249cc07f4053b10bbc9f0eed178f/experiments/7097700dcb1a4de3a043120a846f6020/output/execution)
 
 **Анализ качества**
 
@@ -164,6 +160,13 @@
 - **mIoU:** 47.47%
 
 **Вывод:** Аугментации без смены архитектуры не дают значимого улучшения.
+
+**Примеры корректных предсказаний:**
+![H2 хорошие](analysis_results\hypothesis4\best_1_000000178948_697_jpg.png)
+
+**Примеры ошибок:**
+![H2 ошибки](analysis_results\hypothesis4\worst_1_000000210012_62_jpg.png)
+
 
 ## Этап 3. Эксперименты по улучшению качества
 
