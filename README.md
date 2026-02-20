@@ -198,20 +198,26 @@
 4. **Более сложные аугментации:** CutMix, Mosaic для улучшения обобщения
 5. **Пост-обработка:** Использование CRF для уточнения границ
 
+```markdown
 ## Этап 5. Документация кода
 
-mmseg_project_work/
-├── analysis_results/
-|   ├── hypothesis2_best/
-|   ├── hypothesis3/
-|   └── hypothesis4/
-├── configs/
-|   └── my_project/
-|
-├── practicum_work
-|    └── src/
-|         └── analysis/
-|               └── eda.py - скрипт для исследовательского анализа данных
+**Структура проекта:**
+
+- `analysis_results/` - результаты анализа предсказаний
+  - `hypothesis2_best/` - лучшая гипотеза
+  - `hypothesis3/` - гипотеза 3
+  - `hypothesis4/` - гипотеза 4
+- `configs/my_project/` - конфигурации экспериментов
+  - `hypothesis1_unet.py` - UNet + CrossEntropy
+  - `hypothesis2_deeplab.py` - DeepLabV3+ + DiceLoss
+  - `hypothesis3_unet_dice.py` - UNet + DiceLoss
+  - `hypothesis4_unet_strong_aug.py` - UNet + сильные аугментации
+- `practicum_work/src/` - исходный код
+  - `data/eda.py` - исследовательский анализ данных
+  - `data/check_data.py` - проверка структуры данных
+  - `analysis/analyze_results.py` - анализ качества предсказаний
+- `train_hypothesis*.py` - скрипты обучения для каждой гипотезы
+- `README.md` - отчёт по проекту
 
 **Скрипты обучения:**
 - `train_hypothesis1.py` - обучение UNet с CrossEntropyLoss
