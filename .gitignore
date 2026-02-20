@@ -1,0 +1,107 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# Conda
+conda-env/
+miniconda3/
+anaconda3/
+*.conda
+
+# Виртуальное окружение (у тебя оно в папке проекта)
+venv/
+.env
+.venv
+
+# Результаты обучения (ОЧЕНЬ ВАЖНО! НЕ ЗАЛИВАЙ БОЛЬШИЕ ФАЙЛЫ)
+work_dirs/
+**/work_dirs/
+**/epoch_*.pth
+**/iter_*.pth
+**/latest.pth
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+
+# Логи и визуализации
+logs/
+**/logs/
+**/vis_data/
+*.log
+*.log.*
+analysis_results/
+**/analysis_results/
+wandb/
+**/wandb/
+clearml.conf
+.clearml/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.python_history
+jupyter_workspace/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+
+# Данные (НЕ ЗАЛИВАЙ ДАТАСЕТ!)
+data/
+**/data/
+practicum_work/src/data/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.npy
+*.npz
+
+# Временные файлы
+temp/
+tmp/
+*.tmp
+*.temp
+.cache/
+*.pid
+*.pid.lock
+
+# ClearML
+.clearml/
+clearml.conf
+*.clearml
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# Визуализации и картинки для отчёта (если хочешь сохранить в репо)
+# Раскомментируй, если хочешь залить визуализации в репозиторий
+# !practicum_work/supplementary/viz/
+# !*.png
+# !*.jpg
+# !*.pdf
+
+# Конфиги (их мы сохраняем!)
+# !configs/**/*.py
